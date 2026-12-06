@@ -2236,6 +2236,7 @@
     <arc exit="northeast" move="northeast" destination="365" />
     <arc exit="south" move="south" destination="361" />
     <arc exit="northwest" move="northwest" destination="363" />
+	<arc exit="go" move="go bramble-covered gate" destination="370" />
   </node>
   <node id="363" name="Therenborough Gardens, Garden Path">
     <description>Seemingly aimless, the brick walkways wind amongst the flower plantings and ornamental foliage.  Nearby beds feature lilac bushes, nightflowers, fox blossoms, and oxeye daisies while wisteria vines climb the walls.  Crafted from large, irregularly shaped blocks, the tall walls protect the exquisite garden beds and ornamental trees.</description>
@@ -2279,6 +2280,23 @@
     <description>At the center of the room sits a sturdy wooden desk, its surface polished to a sheen by years of use.  A large ledger book rests upon it, alongside quills and inkwells, ready to record the transactions for the Baron.  Flanking the desk are tall wooden cabinets, their doors adorned with iron hinges and locks to safeguard their contents.  A faint scent of aged parchment and leather hangs in the air, mingling with the aroma of herbs and spices placed strategically around the room.  Amidst the paperwork and administrative clutter, small clay pots are scattered about, each containing a verdant splash of greenery.  The atmosphere is one of quiet industry and purposeful activity, as scribes and clerks bustle about, providing a steady backdrop to the proceedings.</description>
     <position x="282" y="340" z="0" />
     <arc exit="southeast" move="southeast" destination="269" />
+  </node>
+  <node id="370" name="Therenborough Gardens, Berry Patch" note="berry patch|berries">
+    <description>Stretching out between the brick walls are mounds of berry brambles, most of them confined within low fencing.  A few have escaped their bounds, sending exploratory tendrils out across the graveled walks in search of new places to colonize.  Cloudberries, loganberries, and mulberries are distributed amongst individual beds set back from the walkways.</description>
+    <position x="159" y="680" z="0" />
+    <arc exit="west" move="west" destination="371" />
+    <arc exit="go" move="go bramble-covered gate" destination="362" />
+  </node>
+  <node id="371" name="Therenborough Gardens, Berry Patch">
+    <description>Tall brick walls surround this spacious garden, their reddish color contrasting with the pale grey mortar used to set them in place.  Graveled walkways stretch between beds of briarberries, grackleberries, and tringleberries.</description>
+    <position x="139" y="680" z="0" />
+    <arc exit="east" move="east" destination="370" />
+    <arc exit="west" move="west" destination="372" />
+  </node>
+  <node id="372" name="Therenborough Gardens, Berry Patch">
+    <description>Mounds of brambles resolve themselves into individual beds of golden currants, blackberries, and lozraet berries.  The tall brick walls help shelter the area from extreme winds or weather while still allowing sun and rain.</description>
+    <position x="119" y="680" z="0" />
+    <arc exit="east" move="east" destination="371" />
   </node>
   <label text="Bank">
     <position x="1510" y="-1310" z="1" />
@@ -2419,7 +2437,7 @@
     <position x="70" y="747" z="0" />
   </label>
   <label text="Clothing">
-    <position x="102" y="680" z="0" />
+    <position x="102" y="705" z="0" />
   </label>
   <label text="Public Baths">
     <position x="-12" y="705" z="0" />
