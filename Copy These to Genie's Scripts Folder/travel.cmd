@@ -7,7 +7,7 @@
 # Inspired by the OG Wizard Travel Script - But made 1000x better w/ the power of GENIE
 # Originally written by Achilles - Revitalized and robustified by Shroom
 #
-# Updated: 12/5/26
+# Updated: 12/6/26
 var version 5.6.4
 #
 # MAIN FEATURES:
@@ -174,6 +174,7 @@ if ("$charactername") == ("$char10") then var shardcitizen no
 #
 # - Fixed bug in STOW logic and added missing UNLOAD sub
 # -   Found 2 missing close parens while reviewing the PR ~Hanryu
+# -   There's no such label as USHNISH_AT_ZONE it's USHNISH_GO_ZONE ~Hanryu
 #
 # - Fixed bug in checking Plat / Premium time
 # - Fixed bug in Plat Portal travel (case sensitivity)
@@ -6713,9 +6714,9 @@ PUT:
 #### ENTERING GATE OF SOULS AREA / TEMPLE OF USHNISH MAZE ZONES
 GATE_OF_SOULS:
 USHNISH_GO:
-     if matchre("$roomname", "Beyond the Gate of Souls") then gosub USHNISH_AT_ZONE1
-     if matchre("$roomname", "Temple of Ushnish") then gosub USHNISH_AT_ZONE3
-     if matchre("$roomname", "The Fangs of Ushnish") then gosub USHNISH_AT_ZONE4
+     if matchre("$roomname", "Beyond the Gate of Souls") then gosub USHNISH_GO_ZONE1
+     if matchre("$roomname", "Temple of Ushnish") then gosub USHNISH_GO_ZONE3
+     if matchre("$roomname", "The Fangs of Ushnish") then gosub USHNISH_ESCAPE
      if ("$zoneid" == "1") then gosub AUTOMOVE NTR
      if ("$zoneid" != "7") then return
      pause 0.2
