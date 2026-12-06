@@ -1,28 +1,28 @@
 #debug 10
 # POWER TRAVEL SCRIPT FOR GENIE 4 ~ TRAVEL TO / FROM ANYWHERE IN DRAGONREALMS
 # START SCRIPT FROM ANYWHERE IN THE GAME *(OR SHOULD BE ABLE TO IN THEORY)
-# 
+#
 # REQUIRES EXPTRACKER PLUGIN! MANDATORY!
 #
 # Inspired by the OG Wizard Travel Script - But made 1000x better w/ the power of GENIE
 # Originally written by Achilles - Revitalized and robustified by Shroom
 #
-# Updated: 10/10/26
-var version 5.6.3
+# Updated: 12/6/26
+var version 5.6.4
 #
 # MAIN FEATURES:
 # - START SCRIPT FROM ANYWHERE IN GAME - TRAVEL TO ANY MAJOR LOCATION
 # - SIMPLY CHOOSE YOUR DESTINATION ex: .travel cross
-# - SHOULD WORK TO TRAVEL TO / FROM ANY MAJOR AREA / CITY OF THE GAME 
+# - SHOULD WORK TO TRAVEL TO / FROM ANY MAJOR AREA / CITY OF THE GAME
 # - AUTO HANDLES ALL FERRY / BARGE / MAMMOTH TRAVEL LOGIC BETWEEN LOCATIONS
 # - KNOWS HOW TO AUTO-NAVIGATE OUT OF ALMOST ANY MAZE AREA / PUZZLE AREAS ETC
 # - TAKES CERTAIN SHORTCUTS IF YOU HAVE THE NECESSARY RANKS (ATHLETICS)
 # - AUTOMATICALLY USES GUILD BUFFS THAT BOOST ATHLETICS / USES CLIMBING ROPES IF YOU HAVE THEM
 # - USES PLATINUM PORTALS TO TRAVEL BETWEEN CITIES IF PLATINUM ACCOUNT
-# - USES THIEF TUNNEL SHORTCUTS 
-# - SPECIAL LOGIC FOR TF - TAKES HARAJAAL SHORTCUT FROM FC (ONLY IN TF) 
+# - USES THIEF TUNNEL SHORTCUTS
+# - SPECIAL LOGIC FOR TF - TAKES HARAJAAL SHORTCUT FROM FC (ONLY IN TF)
 # - HANDLES DARK ROOMS WITH GUILD DARKVISION / CHECKS FOR GATHZENS ITEMS / Lanterns etc..
-# 
+#
 # USAGE:
 # .travel <destination>
 # OR
@@ -32,8 +32,8 @@ var version 5.6.3
 # .travel shard  - Travel to Shard
 # .travel cross - Travel to Crossing
 #
-# YOU DO NOT HAVE TO TYPE THE FULL CITY NAME - USUALLY THE FIRST 3-4 LETTERS IS ENOUGH 
-# YOU CAN ALSO USE "NICKNAMES" OR SHORT NAMES ie: HAVEN / HIB / THRONE / FC 
+# YOU DO NOT HAVE TO TYPE THE FULL CITY NAME - USUALLY THE FIRST 3-4 LETTERS IS ENOUGH
+# YOU CAN ALSO USE "NICKNAMES" OR SHORT NAMES ie: HAVEN / HIB / THRONE / FC
 #
 # ADVANCED:
 # .travel shard 40  - Travel to SHARD - THEN move to ROOM 40 in Shard
@@ -83,7 +83,7 @@ var version 5.6.3
 ## (IF using this on multiple characters and want DIFFERENT shardcitizen variables for each)
 ## YOU MUST CREATE GENIE GLOBAL VARIABLES - char1 / char2 / char3 / char4 etc.. IN GENIE FOR THIS FEATURE TO WORK
 ## EX. type into genie:  #var char1 Bob  - to create global variable for char1 - then repeat for each character
-## type: #var save - when finished to SAVE variables 
+## type: #var save - when finished to SAVE variables
 ## Then just set the variables below according to what each character's status should be
 if ("$charactername") == ("$char1") then var shardcitizen yes
 if ("$charactername") == ("$char2") then var shardcitizen yes
@@ -164,45 +164,49 @@ if ("$charactername") == ("$char10") then var shardcitizen no
 ## USER HAS BEEN WARNED!! WATCH CLOSELY USING DESERT    ##
 ## SET TO 2000+ TO SKIP USING THIS SHORTCUT COMPLETELY  ##
     var muspari.shortcut 2500
-    
+
 ###########################################
 #### END OF VARIABLES!!!
 #### DONT TOUCH ANYTHING BELOW THIS LINE
 ###########################################
 ###########################################
-# CHANGELOG - Latest Update: 10/10/26
+# CHANGELOG - Latest Update: 12/5/26
 #
-# - Fixed bug in checking Plat / Premium time 
+# - Fixed bug in STOW logic and added missing UNLOAD sub
+# -   Found 2 missing close parens while reviewing the PR ~Hanryu
+# -   There's no such label as USHNISH_AT_ZONE it's USHNISH_GO_ZONE ~Hanryu
+#
+# - Fixed bug in checking Plat / Premium time
 # - Fixed bug in Plat Portal travel (case sensitivity)
 #
 # - Fixed bugs in Traveling Segoltha River NORTH and SOUTH, in case mapper glitches out showing wrong roomid
-# - Fixed multiple bugs with Ferry Logic 
+# - Fixed multiple bugs with Ferry Logic
 # - Fixed bug with Destination var being reset by AUTOMOVE function causing script errors
 # - Fixed some formatting for Genie 5
-# - Fixed Stowing Logic when "stow right" is used and main bag is full, 
+# - Fixed Stowing Logic when "stow right" is used and main bag is full,
 # - will convert 'right' to $righthandnoun so no issue with "put 'right' in my bag"
 #
 # - Fixed bug with script sometimes thinking you were already on a ferry when just waiting at the dock
 #
-# - Added case-insensitive for Destination 
+# - Added case-insensitive for Destination
 # - Fixed bugs with not recognizing the Destination sometimes
 # - Added support for starting from multiple "Submaps" that travel didn't recognize before
-# - ie map 8a, 2a, 90a, 98a, 7c, 7a, etc - So should now work from almost any map in game 
-# - Fixed bugs traveling on mammoths from FC / Ratha / Acenamacra 
+# - ie map 8a, 2a, 90a, 98a, 7c, 7a, etc - So should now work from almost any map in game
+# - Fixed bugs traveling on mammoths from FC / Ratha / Acenamacra
 #
-# - Now does #mapper reset at startup in case current automapper map is not the map we are actually on 
+# - Now does #mapper reset at startup in case current automapper map is not the map we are actually on
 # - Fixed bug traveling through Mistwood Forest mini-maze from Haven WGate into Rossman causing script crash
 # - Fixed bug traveling on the long dusty road west of Theren into Ker'leor
 #
 # - Robustified Ferry / Mammoth travel logic
-# - Added missing description for Alfren's Ferry that could cause ferry logic to bug out 
+# - Added missing description for Alfren's Ferry that could cause ferry logic to bug out
 #
-# - Fixed Logic traveling to and from M'riss in TF (There is no airship) 
+# - Fixed Logic traveling to and from M'riss in TF (There is no airship)
 #
 # - Robustified FERRY Logic - should fix bug sometimes getting on ferry and immediately getting off in a loop
 # - Should stow anything in hands before ending script
 
-# - Re-Added trying to pull out a heavy/braided rope when climbing undergondola under 600 ranks 
+# - Re-Added trying to pull out a heavy/braided rope when climbing undergondola under 600 ranks
 #
 # - Fixed several bad checks for NOT TF which would cause infinite loops for PLAT users in some areas
 #
@@ -212,9 +216,9 @@ if ("$charactername") == ("$char10") then var shardcitizen no
 # - Various other tweaks and code cleanup
 #
 # - Robustified FERRY travel FROM Ratha TO MAINLAND for NON-PREMIUM PRIME users
-# - FIRST - Will check for MAMMOTHS - IF MAMMOTHS ARE UP WILL TAKE MAMMOTHS - FC - ACENAMACRA 
+# - FIRST - Will check for MAMMOTHS - IF MAMMOTHS ARE UP WILL TAKE MAMMOTHS - FC - ACENAMACRA
 # - IF NO MAMMOTHS FOUND - WILL RUN TO DOCK AND CHECK FOR SKIRR'LOLASU
-# - IF NO SKIRR'LOLASU - WILL PAUSE THEN CHECK FOR MAMMOTH AGAIN 
+# - IF NO SKIRR'LOLASU - WILL PAUSE THEN CHECK FOR MAMMOTH AGAIN
 # - WILL RUN BACK FORTH BETWEEN DOCKS - AND TAKE THE FIRST TRANSPORT THAT ARRIVES
 #
 # - Heavily Robustified Ferry (NPC Transportation) Travel
@@ -491,7 +495,7 @@ echo
 echo *** LET'S GO!!
 echo
 echo ~~~~~~~~~~~~~~~~~~~~~~~~~
-echo * STARTING AREA: 
+echo * STARTING AREA:
 echo * $roomname
 echo * MAP: $zoneid | ROOM: $roomid
 echo
@@ -535,7 +539,7 @@ if matchre("$roomname", "Zaulfung, Trackless Swamp") then gosub ZAULFUNG_ESCAPE_
 if matchre("$roomname", "Velaka, Dunes") then gosub VELAKADUNES_ESCAPE
 
 ## CHECK TO SEE IF SCRIPT IS STARTED ON BOARD CERTAIN FERRIES - IF SO INITIATE FERRY LOGIC
-if matchre("$roomname", "Aboard the Mammoth") then gosub ONJOINED
+if matchre("$roomname", "Aboard the Mammoth") then gosub ONMAMMOTH
 if matchre("$roomname", "Gondola") then gosub FERRYLOGIC
 if matchre("$roomname", "\[\"Her Opulence\"\]|\[\"Hodierna's Grace\"\]|\[\"Kertigen's Honor\"\]|\[\"His Daring Exploit\"\]|\[\"Northern Pride\", Main Deck\]|\[\"Theren's Star\", Deck\]|\[The Evening Star\]|\[The Damaris' Kiss\]|\[A Birch Skiff\]|\[A Highly Polished Skiff\]|\[\"The Desert Wind\"\]|\[\"The Suncatcher\"\]|\[\"The Riverhawk\"\]|\[\"Imperial Glory\"\]\"Hodierna's Grace\"|\"Her Opulence\"\]|\[The Galley Cercorim\]|\[The Jolas, Fore Deck\]|\[Aboard the Warship, Gondola\]|\[The Halasa Selhin, Main Deck\]|\[Aboard the Mammoth, Platform\]") then gosub FERRYLOGIC
 
@@ -617,7 +621,7 @@ if (matchre("%destination", "(?i)\b(ratha|hara?j?a?a?l?|tais?g?a?t?h?)") && matc
      if (matchre("$game", "(?i)DRF") && matchre("%destination", "(?i)\b(rath?a?|tais?g?a?t?h?)") || (%premium == 1) && matchre("%destination", "(?i)\b(rath?a?|tais?g?a?t?h?)")) then
                {
                     echo
-                    echo * TF - GOING TO FC FOR RATHA/TAISGATH TRAVEL 
+                    echo * TF - GOING TO FC FOR RATHA/TAISGATH TRAVEL
                     echo
                     pause
                     gosub TO_SEACAVE
@@ -676,8 +680,8 @@ if (("$zoneid" == "90") && !matchre("%destination", "(?i)\b(rath?a?|aesr?y?|hara
                goto SKIRR_CHECK
           }
         # JOINLOGIC INTENTIONALLY HERE TWICE FOR FASTER TRAVEL BACK TO MAINLAND FOR NON-PREMIUM
-        # 1ST JOINLOGIC - RATHA MAMMOTHS TO FANG COVE 
-        # 2ND JOINLOGIC - FC MAMMOTHS TO ACENAMACRA 
+        # 1ST JOINLOGIC - RATHA MAMMOTHS TO FANG COVE
+        # 2ND JOINLOGIC - FC MAMMOTHS TO ACENAMACRA
         gosub JOINLOGIC
         pause
 	   var ToRatha 0
@@ -692,14 +696,14 @@ SKIRR_CHECK:
 	echo * USE THE MAMMOTHS INSTEAD ONLY
 	echo * (SKIR CAN HAVE ~EXTREMELY~ LONG WAIT TIMES)
      echo
-	matchwait RATHA_CHECK 1
-	matchwait 8
+	matchre SKIRR_CHECKED 1
+	matchwait 4
 	goto RATHA_CHECK3
-	
+
 SKIRR_CHECKED:
 	var SkirrChecked 1
 	goto RATHA_CHECK
-	
+
 RATHA_CHECK3:
 ## IF IN RATHA AND GOING TO RIVERHAVEN/THEREN AREA - TAKE THE KREE'LA
      if (("$zoneid" == "90") && !matchre("%destination", "(?i)\b(rath?a?|aesr?y?|hara|taisg?a?t?h?)")) then
@@ -711,7 +715,7 @@ RATHA_CHECK3:
                     }
           }
 ## BACKUP METHOD TO CROSS - TAKE SKIRR'LOLASU
-     if (("$zoneid" == "90") && !matchre("%destination", "(?i)\b(rath?a?|aesr?y?|hara|taisg?a?t?h?|ross?m?a?n?s?|rive?r?h?a?v?e?n?|have?n?|ther?e?n?b?o?r?o?u?g?h?|lang?e?n?f?i?r?t?h?|musp?a?r?i?|forn?s?t?e?d?|hvar?a?l?|oasi?s?|haize?n?|yeehar?|zaulfun?g?)\b") then
+     if (("$zoneid" == "90") && (!matchre("%destination", "(?i)\b(rath?a?|aesr?y?|hara|taisg?a?t?h?|ross?m?a?n?s?|rive?r?h?a?v?e?n?|have?n?|ther?e?n?b?o?r?o?u?g?h?|lang?e?n?f?i?r?t?h?|musp?a?r?i?|forn?s?t?e?d?|hvar?a?l?|oasi?s?|haize?n?|yeehar?|zaulfun?g?)\b"))) then
           {
                var ToRatha 0
                gosub AUTOMOVE 2
@@ -747,7 +751,6 @@ if (("$zoneid" == "150") && (%premium == 0)) then
 	    var ToRatha 0
          gosub JOINLOGIC
          pause 0.5
-         pause 0.2
      }
 ## IF STARTING IN FC AND ARE PREMIUM - AND DESTINATION IS ~NOT~ RATHA/LETH - TAKE EXIT PORTAL OUT
 if (("$zoneid" == "150") && !matchre("%destination", "(?i)\b(rath?a?|acen?e?m?a?c?r?a?|leth)")) then
@@ -760,7 +763,7 @@ if (("$zoneid" == "150") && !matchre("%destination", "(?i)\b(rath?a?|acen?e?m?a?
          send look
          pause 0.5
      }
-## IF ~STILL~ IN FC (EXIT PORTAL DIDN'T WORK) - TAKE MAMMOTHS OUT 
+## IF ~STILL~ IN FC (EXIT PORTAL DIDN'T WORK) - TAKE MAMMOTHS OUT
 if ("$zoneid" == "150") then
      {
          gosub AUTOMOVE 2
@@ -768,7 +771,6 @@ if ("$zoneid" == "150") then
 	    var ToRatha 0
          gosub JOINLOGIC
          pause 0.5
-         pause 0.2
      }
 if matchre("$zonename", "Aesry") then gosub AESRYBACK
 cheatstart:
@@ -1198,7 +1200,7 @@ if ("$zoneid" == "41") then
           send east
 		echo
 		echo *** Traveling the long dusty road to Theren
-		echo *** Don't type anything - takes 30+ seconds... 
+		echo *** Don't type anything - takes 30+ seconds...
 		echo
           waitforre ^Just when it seems
           pause
@@ -1291,7 +1293,11 @@ if ("$zoneid" == "14c") then gosub FALDESU_SOUTH
 if ("$zoneid" == "14c") then gosub FALDESU_SOUTH
 if ("$zoneid" == "14c") then gosub FALDESU_SOUTH
 if ("$zoneid" == "127") then gosub AUTOMOVE 510
-if ("$zoneid" == "126") then gosub AUTOMOVE 49
+if ("$zoneid" == "126") then
+	{
+		gosub AUTOMOVE 15
+		gosub AUTOMOVE 49
+	}
 if ("$zoneid" == "116") then gosub AUTOMOVE 3
 if ("$zoneid" == "123") then gosub AUTOMOVE 175
 if ("$zoneid" == "67a") then gosub AUTOMOVE shard
@@ -1405,7 +1411,7 @@ if (("$zoneid" == "61") && matchre("%detour", "(leth|acen|taipa|ratha|fang)")) t
 ## PRIME USER (NON-PREMIUM) TO RATHA: TRAVEL TO ACENAMACRA TO FC - MAMMOTH TO RATHA
           if ("%detour" == "ratha") then
                {
-				# 1ST JOINLOGIC - MAMMOTHS TO FANG COVE 
+				# 1ST JOINLOGIC - MAMMOTHS TO FANG COVE
                     gosub AUTOMOVE 178
                     gosub AUTOMOVE 47
                     gosub JOINLOGIC
@@ -1700,7 +1706,7 @@ if ("$zoneid" == "41") then
          send east
 	    echo
 	    echo *** Traveling the long dusty road to Theren
-	    echo *** Don't type anything - takes 30+ seconds... 
+	    echo *** Don't type anything - takes 30+ seconds...
 	    echo
          waitforre ^Just when it seems
          pause 0.5
@@ -1711,6 +1717,11 @@ if ("$zoneid" == "41") then
          pause 0.2
      }
 if ("$zoneid" == "127") then gosub AUTOMOVE south
+if ("$zoneid" == "126") then
+	{
+		gosub AUTOMOVE 15
+		gosub AUTOMOVE 49
+	}
 if ("$zoneid" == "40a") then gosub AUTOMOVE 125
 if (matchre("$game", "(?i)DRX") && (%portal == 1)) then
      {
@@ -1739,9 +1750,17 @@ if ("$zoneid" == "40a") then
 	gosub AUTOMOVE 68
 	gosub JOINLOGIC
 	}
-if ("$zoneid" == "126") then gosub AUTOMOVE 49
+if ("$zoneid" == "126") then
+	{
+		gosub AUTOMOVE 15
+		gosub AUTOMOVE 49
+	}
 if ("$zoneid" == "127") then gosub AUTOMOVE south
-if ("$zoneid" == "126") then gosub AUTOMOVE 49
+if ("$zoneid" == "126") then
+	{
+		gosub AUTOMOVE 15
+		gosub AUTOMOVE 49
+	}
 if (matchre("$game", "(?i)DRX") && (%portal == 1)) then
      {
           if (("$zoneid" == "1") && matchre("%detour", "(alfren|leth|bone)")) then goto ILLITHI_2
@@ -2318,7 +2337,7 @@ if (matchre("%destination", "(ratha|hara?j?a?a?l?|mriss|merk)") && matchre("$zon
                }
       if (matchre("$game", "(?i)DRF") && matchre("%destination", "(?i)\b(haraj?a?a?l?|mriss|merk)")) then
           {
-               echo ** TO FANG COVE 
+               echo ** TO FANG COVE
                gosub TO_SEACAVE
                gosub AUTOMOVE 3
                gosub JOINLOGIC
@@ -2587,7 +2606,7 @@ if (("$zoneid" == "7") && ($Athletics.Ranks >= %faldesu)) then
          pause 0.2
      }
 if ("$zoneid" == "14c") then gosub FALDESU_NORTH
-if ("$zoneid" == "33a") then 
+if ("$zoneid" == "33a") then
 	{
 		gosub AUTOMOVE 8
 		pause 0.5
@@ -2708,7 +2727,7 @@ if (("$zoneid" == "41") && matchre("%detour", "(muspari|fornsted|oasis|hvaral)")
 				     send west
 				     echo
 				     echo *** Traveling the long dusty road to Ker'leor
-				     echo *** Don't type anything - takes 30+ seconds... 
+				     echo *** Don't type anything - takes 30+ seconds...
 				     echo
 				     waitforre ^Just when it seems
 				     pause
@@ -2739,7 +2758,7 @@ if (("$zoneid" == "41") && !matchre("%detour", "(muspari|fornsted|oasis|hvaral)"
               send east
 		    echo
 		    echo *** Traveling the long dusty road to Theren
-		    echo *** Don't type anything - takes 30+ seconds... 
+		    echo *** Don't type anything - takes 30+ seconds...
 		    echo
               waitforre ^Just when it seems
               pause 0.5
@@ -2950,7 +2969,7 @@ if (("$zoneid" == "40") && matchre("%detour", "(muspari|oasis|fornsted|hvaral)")
               send west
 		    echo
 		    echo *** Traveling the long dusty road to Ker'leor
-		    echo *** Don't type anything - takes 30+ seconds... 
+		    echo *** Don't type anything - takes 30+ seconds...
 		    echo
               waitforre ^Just when it seems
               pause
@@ -3508,7 +3527,7 @@ if ("$zoneid" == "41") then
               send east
 		    echo
 		    echo *** Traveling the long dusty road to Theren
-		    echo *** Don't type anything - takes 30+ seconds... 
+		    echo *** Don't type anything - takes 30+ seconds...
 		    echo
               waitforre ^Just when it seems
               pause
@@ -3785,7 +3804,11 @@ if ("$zoneid" == "69") then
           pause 0.2
      }
 if (("$zoneid" == "127") && matchre("%detour", "(raven|outer|inner|ain)")) then gosub AUTOMOVE 510
-if (("$zoneid" == "126") && matchre("%detour", "(raven|outer|inner|ain)")) then gosub AUTOMOVE 49
+if (("$zoneid" == "126") && matchre("%detour", "(raven|outer|inner|ain)")) then
+	{
+		gosub AUTOMOVE 15
+		gosub AUTOMOVE 49
+	}
 if (("$zoneid" == "116") && matchre("%detour", "(raven|ain)")) then gosub AUTOMOVE 3
 if (("$zoneid" == "123") && ("%detour" == "ain")) then
           {
@@ -3821,7 +3844,11 @@ if (("$zoneid" == "113") && ("$roomid" == "8")) then
           }
 if (("$zoneid" == "114") && ("%detour" == "ain")) then gosub AUTOMOVE 34
 if ("$zoneid" == "116") then gosub AUTOMOVE 217
-if ("$zoneid" == "126") then gosub AUTOMOVE 103
+if ("$zoneid" == "126") then
+	{
+		gosub AUTOMOVE 15
+		gosub AUTOMOVE 103
+	}
 if ("$zoneid" == "127") then gosub AUTOMOVE 24
 goto ARRIVED
 
@@ -3890,7 +3917,7 @@ QITRAVEL:
                 put #mapper reset
                 goto %label
             }
-### AIRSHIP FROM MRISS TO LANG IS ~NOT~ IN TF - TAKE BACKUP METHOD 
+### AIRSHIP FROM MRISS TO LANG IS ~NOT~ IN TF - TAKE BACKUP METHOD
   if ((%tomainland) && matchre("$game", "(?i)DRF")) then
             {
                 echo ** TAKING MAMMOTHS BACK TO MAINLAND
@@ -4149,7 +4176,8 @@ FERRY_CHECK:
   action var OffTransport wharf when the Langenfirth wharf
   action var OffTransport dock when Her Opulence\"?\]|Her Opulence\"?\]|Her Opulence\"?\]|Hodierna's Grace\"?\]|Kertigen's Honor\"?\]|His Daring Exploit\"?\]|The Evening Star\"?\]|The Damaris' Kiss\"?\]|A Birch Skiff\"?\]|A Highly Polished Skiff\"?\]|Her Opulence\"?\]|Imperial Glory\"?\]|The Riverhawk\"?\]|The Galley (Sanegazat|Cercorim)\"?\]|Aboard the Warship, Gondola\"?\]|The Halasa Selhin, Main Deck\"?\]|Baso Docks\"?\]|Alfren's Ferry\"?\]|a dry dock|the salt yard dock|covered stone dock, the south bank docks
   delay 0.0001
-  matchre ONFERRY Her Opulence\"?\]|Her Opulence\"?\]|Her Opulence\"?\]|Hodierna's Grace\"?\]|Kertigen's Honor\"?\]|His Daring Exploit\"?\]|The Evening Star\"?\]|The Damaris' Kiss\"?\]|A Birch Skiff\"?\]|A Highly Polished Skiff\"?\]|Her Opulence\"?\]|Imperial Glory\"?\]|The Riverhawk\"?\]|The Galley (Sanegazat|Cercorim)\"?\]|Aboard the Warship, Gondola\"?\]|The Halasa Selhin, Main Deck\"?\]|Baso Docks\"?\]|Alfren's Ferry\"?\]|a dry dock|the salt yard dock|covered stone dock, the south bank docks|\[The Jolas, Fore Deck\]|\[Aboard the Warship, Gondola\]|\[Aboard the Mammoth, Platform\]
+  matchre ONFERRY Her Opulence\"?\]|Her Opulence\"?\]|Her Opulence\"?\]|Hodierna's Grace\"?\]|Kertigen's Honor\"?\]|His Daring Exploit\"?\]|The Evening Star\"?\]|The Damaris' Kiss\"?\]|A Birch Skiff\"?\]|A Highly Polished Skiff\"?\]|Her Opulence\"?\]|Imperial Glory\"?\]|The Riverhawk\"?\]|The Galley (Sanegazat|Cercorim)]|The Halasa Selhin, Main Deck\"?\]|Baso Docks\"?\]|Alfren's Ferry\"?\]|a dry dock|the salt yard dock|covered stone dock, the south bank docks|\[The Jolas, Fore Deck\]
+  matchre ONMAMMOTH Aboard the Warship, Gondola|Aboard the Dirigible, Gondola|Aboard the Balloon, Gondola|Aboard the Mammoth, Platform|^An intricate network of silken rope|^A veritable spiderweb of ropes secures|Alongside a Wizened Ranger|^Thick, barnacle-encrusted ropes secure the platform|The Bardess' Fete, Deck|^Silken rigging suspends the sweeping teak
   matchre ONFERRY Secured to the gigantic balloon overhead, the armored ironwood gondola dangles on a convoluted network of hempen rope\.
   matchre ONFERRY ^One of the barge's crew members stops you and requests a transportation fee|A row of benches occupies the deck
   matchre ONFERRY Long, wide and low, this vessel is built for utility, but the hand of luxury can be discerned in the ornately carved walnut railings, down-cushioned benches and the well polished deck
@@ -4179,13 +4207,17 @@ FERRY_CHECK:
   matchre ONFERRY ^A few weary travelers lean against a railing at the bow of this ferry
   matchre ONFERRY ^Passengers and cargo crowd the deck of the sleek, black galley\.|^The galley, like its twin, carries passengers and cargo,|^Grease spewed from the galley
   matchre ONFERRY ^The Selhin ties off to the Uaro Dock\!
+  matchre ONFERRY You are aboard The Halasa Selhin|The Halasa Selhin, Main Deck|After years of varnishing, the main deck of the Halasa Selhin glistens like a becalmed sea
   matchre NOFERRY ^Encumbrance
   send look;-0.8 enc
   pause 0.5
   pause 0.2
   matchwait 5
 NOFERRY:
-  if matchre ("$roomname","Aboard the Mammoth") then goto ONFERRY
+  if matchre("$roomname", "Aboard the Mammoth") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Dirigible") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Warship") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Balloon") then goto ONMAMMOTH
   if matchre ("$roomname","Imperial") then goto ONFERRY
   if matchre ("$roomname","Kertigen") then goto ONFERRY
   if matchre ("$roomname","Hodierna") then goto ONFERRY
@@ -4203,7 +4235,6 @@ NOFERRY:
   if matchre ("$roomname","Imperial Glory") then goto ONFERRY
   if matchre ("$roomname","Galley Cercorim") then goto ONFERRY
   if matchre ("$roomname","Jolas") then goto ONFERRY
-  if matchre ("$roomname","Aboard the Warship") then goto ONFERRY
   if matchre ("$roomname","Halasa Selhin") then goto ONFERRY
   if matchre("$roomobjs","the beach") then goto OFFTHERIDE
   if matchre("$roomobjs","a ladder") then goto OFFTHERIDE
@@ -4328,7 +4359,7 @@ GONDOLAOUT:
 INVIS:
   gosub STOP_INVIS
 #################################################################################
-### MAIN FERRY LOGIC - CHECK FOR AND WAIT TO BOARD FERRY 
+### MAIN FERRY LOGIC - CHECK FOR AND WAIT TO BOARD FERRY
 FERRY:
   delay 0.0001
   var OffRide 0
@@ -4394,7 +4425,8 @@ FERRY:
   echo # Checking for a Transport...
   echo ########################
   echo
-  matchre ONFERRY \[Her Opulence|\[Hodierna's Grace|\[Kertigen's Honor|\[His Daring Exploit|\[The Kree'la, Main Deck|\[The Skirr'lolasu, Main Deck|\[Northern Pride, Main Deck|\[Theren's Star, Deck|\[The Evening Star|\[The Damaris' Kiss|\[A Birch Skiff|\[A Highly Polished Skiff|\[The Desert Wind|\[The Suncatcher|\[The Riverhawk|\[Imperial Glory|\[Hodierna's Grace|\[Her Opulence|\[The Galley Cercorim|\[The Jolas, Fore Deck|\[Aboard the Warship, Gondola|\[The Halasa Selhin, Main Deck|\[Aboard the Mammoth, Platform
+  matchre ONFERRY \[Her Opulence|\[Hodierna's Grace|\[Kertigen's Honor|\[His Daring Exploit|\[The Kree'la, Main Deck|\[The Skirr'lolasu, Main Deck|\[Northern Pride, Main Deck|\[Theren's Star, Deck|\[The Evening Star|\[The Damaris' Kiss|\[A Birch Skiff|\[A Highly Polished Skiff|\[The Desert Wind|\[The Suncatcher|\[The Riverhawk|\[Imperial Glory|\[Hodierna's Grace|\[Her Opulence|\[The Galley Cercorim|\[The Jolas, Fore Deck|\[The Halasa Selhin, Main Deck
+  matchre ONMAMMOTH Aboard the Warship, Gondola|Aboard the Dirigible, Gondola|Aboard the Balloon, Gondola|Aboard the Mammoth, Platform|^An intricate network of silken rope|^A veritable spiderweb of ropes secures|Alongside a Wizened Ranger|^Thick, barnacle-encrusted ropes secure the platform|The Bardess' Fete, Deck|^Silken rigging suspends the sweeping teak
   matchre ONFERRY Secured to the gigantic balloon overhead, the armored ironwood gondola dangles on a convoluted network of hempen rope\.
   matchre ONFERRY ^One of the barge's crew members stops you and requests a transportation fee|A row of benches occupies the deck
   matchre ONFERRY ^The length of this ferry is filled to capacity with travelers making their way to the opposite bank of the Segoltha.
@@ -4425,6 +4457,7 @@ FERRY:
   matchre ONFERRY ^A few weary travelers lean against a railing at the bow of this ferry
   matchre ONFERRY ^Passengers and cargo crowd the deck of the sleek, black galley\.|^The galley, like its twin, carries passengers and cargo,|^Grease spewed from the galley
   matchre ONFERRY ^The Selhin ties off to the Uaro Dock\!
+  matchre ONFERRY You are aboard The Halasa Selhin|The Halasa Selhin, Main Deck|After years of varnishing, the main deck of the Halasa Selhin glistens like a becalmed sea
   matchre INVIS ^How do you expect .+ crew to let you onboard if they can't see you\?
   send look
   pause 0.3
@@ -4444,10 +4477,10 @@ FERRY:
   if matchre("$roomobjs", "Halasa") then put go selhin
   if matchre("$roomobjs", "warship") then send join warship
   pause 0.3
-  if matchre("$roomname", "Aboard the Mammoth") then goto ONJOINED
-  if matchre("$roomname", "Aboard the Dirigible") then goto ONJOINED
-  if matchre("$roomname", "Aboard the Warship") then goto ONJOINED
-  if matchre("$roomname", "Aboard the Balloon") then goto ONJOINED
+  if matchre("$roomname", "Aboard the Mammoth") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Dirigible") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Warship") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Balloon") then goto ONMAMMOTH
   if (%OnFerry == 1) then goto ONFERRY
   if ($invisible == 1) then gosub STOP_INVIS
   pause 2
@@ -4468,10 +4501,30 @@ FERRY:
   if matchre("$roomobjs", "warship") then send join warship
   matchwait 5
   if (%OnFerry == 1) then goto ONFERRY
-  if matchre("$roomname", "Aboard the Mammoth") then goto ONJOINED
-  if matchre("$roomname", "Aboard the Dirigible") then goto ONJOINED
-  if matchre("$roomname", "Aboard the Warship") then goto ONJOINED
-  if matchre("$roomname", "Aboard the Balloon") then goto ONJOINED
+  if matchre("$roomname", "Aboard the Mammoth") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Dirigible") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Warship") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Balloon") then goto ONMAMMOTH
+  if matchre("$roomname", "Halasa Selhin") then goto ONFERRY
+  if matchre("$roomname", "Her Opulence") then goto ONFERRY
+  if matchre("$roomname", "Hodierna's Grace") then goto ONFERRY
+  if matchre("$roomname", "Halasa Selhin") then goto ONFERRY
+  if matchre("$roomname", "Kertigen's Honor") then goto ONFERRY
+  if matchre("$roomname", "Skirr'lolasu") then goto ONFERRY
+  if matchre("$roomname", "Theren's Star") then goto ONFERRY
+  if matchre ("$roomname","Northern Pride") then goto ONFERRY
+  if matchre ("$roomname","Theren's Star") then goto ONFERRY
+  if matchre ("$roomname","Damaris' Kiss") then goto ONFERRY
+  if matchre ("$roomname","Evening Star") then goto ONFERRY
+  if matchre ("$roomname","Birch Skiff") then goto ONFERRY
+  if matchre ("$roomname","Polished Skiff") then goto ONFERRY
+  if matchre ("$roomname","Desert Wind") then goto ONFERRY
+  if matchre ("$roomname","Suncatcher") then goto ONFERRY
+  if matchre ("$roomname","Riverhawk") then goto ONFERRY
+  if matchre ("$roomname","Imperial Glory") then goto ONFERRY
+  if matchre ("$roomname","Galley Cercorim") then goto ONFERRY
+  if matchre ("$roomname","Jolas") then goto ONFERRY
+  if matchre ("$roomname","Halasa Selhin") then goto ONFERRY
   if ($hidden == 0) then put hide
   pause 10
   echo
@@ -4493,7 +4546,7 @@ ONFERRY:
   send look
   pause 0.3
   pause 0.3
-  if !matchre("$roomname", "(Her Opulence|Hodierna's Grace|Kertigen's Honor|His Daring Exploit|The Kree'la, Main Deck|The Skirr'lolasu, Main Deck|Northern Pride, Main Deck|Theren's Star, Deck|The Evening Star|The Damaris' Kiss|A Birch Skiff|A Highly Polished Skiff|The Desert Wind|The Suncatcher|The Riverhawk|Imperial Glory|Hodierna's Grace|Her Opulence|The Galley Cercorim|The Jolas, Fore Deck|Aboard the Warship, Gondola|The Halasa Selhin, Main Deck|Aboard the Mammoth, Platform)" then goto FERRY
+  if !matchre("$roomname", "(Her Opulence|Hodierna's Grace|Kertigen's Honor|His Daring Exploit|The Kree'la, Main Deck|The Skirr'lolasu, Main Deck|Northern Pride, Main Deck|Theren's Star, Deck|The Evening Star|The Damaris' Kiss|A Birch Skiff|A Highly Polished Skiff|The Desert Wind|The Suncatcher|The Riverhawk|Imperial Glory|Hodierna's Grace|Her Opulence|The Galley Cercorim|The Jolas, Fore Deck|Aboard the Warship, Gondola|The Halasa Selhin, Main Deck|Aboard the Mammoth, Platform)") then goto FERRY
   if (%OffRide == 1) then goto OFFTHERIDE
   var OffRide 0
   var Oasis 0
@@ -4592,7 +4645,7 @@ ONFERRY_1:
   if (%OffRide == 1) then goto OFFTHERIDE
   matchwait 3
   goto ONFERRY_1
-  
+
 ## HALFWAY CHECK FOR THE MUSPARI/OASIS TRANSPORT
 OASIS_CHECK:
   pause 0.1
@@ -4603,7 +4656,7 @@ OASIS_CHECK:
      }
   goto ONFERRY
 
-### GETTING OFF THE FERRY 
+### GETTING OFF THE FERRY
 OFFTHERIDE:
   pause 0.0001
   var OffRide 0
@@ -4655,22 +4708,22 @@ OFFTHERIDE:
   pause 0.7
   put #mapper reset
   return
-  
-### LOGIC FOR GETTING ON THE MAMMOTHS / WARSHIPS 
+
+### LOGIC FOR GETTING ON THE MAMMOTHS / WARSHIPS
 ### MAINLY USED FOR ISLAND TRAVEL - MAMMOTHS/WARSHIPS ETC FROM ACENAMACRA/RATHA/FANG COVE
 JOINLOGIC:
   delay 0.001
   var OffRide 0
-  # DO NOT USE - ACTION GOTO BREAKS GOSUB 
-  # action instant goto ONJOINED when Aboard the Dirigible, Gondola|Alongside a Wizened Ranger|Aboard the Balloon, Gondola|Aboard the Mammoth, Platform|The Bardess' Fete, Deck|Aboard the Warship, Gondola
-  # action instant goto ONJOINED when ^You join the Merelew driver|^A veritable spiderweb of ropes secures|^You join the Gnomish pilot
-  # action instant goto ONJOINED when ^Thick, barnacle-encrusted ropes secure the platform|Silken rigging suspends the sweeping teak|^An intricate network of silken rope
+  # DO NOT USE - ACTION GOTO BREAKS GOSUB
+  # action instant goto ONMAMMOTH when Aboard the Dirigible, Gondola|Alongside a Wizened Ranger|Aboard the Balloon, Gondola|Aboard the Mammoth, Platform|The Bardess' Fete, Deck|Aboard the Warship, Gondola
+  # action instant goto ONMAMMOTH when ^You join the Merelew driver|^A veritable spiderweb of ropes secures|^You join the Gnomish pilot
+  # action instant goto ONMAMMOTH when ^Thick, barnacle-encrusted ropes secure the platform|Silken rigging suspends the sweeping teak|^An intricate network of silken rope
   put look
   pause 0.3
   pause 0.2
-  matchre ONJOINED Aboard the Dirigible, Gondola|Alongside a Wizened Ranger|Aboard the Balloon, Gondola|Aboard the Mammoth, Platform|The Bardess' Fete, Deck|Aboard the Warship, Gondola
-  matchre ONJOINED ^You join the Merelew driver|^A veritable spiderweb of ropes secures|^You join the Gnomish pilot
-  matchre ONJOINED ^Thick, barnacle-encrusted ropes secure the platform|Silken rigging suspends the sweeping teak|^An intricate network of silken rope
+  matchre ONMAMMOTH Aboard the Dirigible, Gondola|Alongside a Wizened Ranger|Aboard the Balloon, Gondola|Aboard the Mammoth, Platform|The Bardess' Fete, Deck|Aboard the Warship, Gondola
+  matchre ONMAMMOTH ^You join the Merelew driver|^A veritable spiderweb of ropes secures|^You join the Gnomish pilot
+  matchre ONMAMMOTH ^Thick, barnacle-encrusted ropes secure the platform|Silken rigging suspends the sweeping teak|^An intricate network of silken rope
   if matchre("$roomobjs", "warship") then send join warship
   if matchre("$roomobjs", "airship") then put join airship
   if matchre("$roomobjs", "dirigible") then put join dirigible;join dirigible
@@ -4699,12 +4752,12 @@ JOINLOGIC:
             if ((%ToRatha == 0) && matchre("$roomobjs", "tall sea mammoth")) then put join tall mammoth
             if (("%detour" == "hara") && matchre("$roomobjs", "warship")) then put join warship
         }
-  if matchre("$roomname", "Aboard the Mammoth") then goto ONJOINED
-  if matchre("$roomname", "Aboard the Dirigible") then goto ONJOINED
-  if matchre("$roomname", "Aboard the Warship") then goto ONJOINED
-  if matchre("$roomname", "Aboard the Balloon") then goto ONJOINED
-  if matchre("$roomobjs $roomname", "(Aboard the Dirigible, Gondola|^Alongside a Wizened Ranger|^An intricate network of silken rope|Aboard the Balloon, Gondola|^A veritable spiderweb of ropes secures|^Thick, barnacle-encrusted ropes secure the platform|Aboard the Mammoth, Platform]|The Bardess' Fete, Deck|^Silken rigging suspends the sweeping teak|Aboard the Warship, Gondola)") then goto ONJOINED
-  if matchre("$roomdesc", "(^Alongside a Wizened Ranger|^An intricate network of silken rope|^A veritable spiderweb of ropes secures|^Thick, barnacle-encrusted ropes secure the platform|^Silken rigging suspends the sweeping teak)") then goto ONJOINED
+  if matchre("$roomname", "Aboard the Mammoth") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Dirigible") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Warship") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Balloon") then goto ONMAMMOTH
+  if matchre("$roomobjs $roomname", "(Aboard the Dirigible, Gondola|^Alongside a Wizened Ranger|^An intricate network of silken rope|Aboard the Balloon, Gondola|^A veritable spiderweb of ropes secures|^Thick, barnacle-encrusted ropes secure the platform|Aboard the Mammoth, Platform]|The Bardess' Fete, Deck|^Silken rigging suspends the sweeping teak|Aboard the Warship, Gondola)") then goto ONMAMMOTH
+  if matchre("$roomdesc", "(^Alongside a Wizened Ranger|^An intricate network of silken rope|^A veritable spiderweb of ropes secures|^Thick, barnacle-encrusted ropes secure the platform|^Silken rigging suspends the sweeping teak)") then goto ONMAMMOTH
   matchwait 3
   echo
   echo ###############
@@ -4740,16 +4793,16 @@ JOINLOGIC:
             if ((%ToRatha == 0) && matchre("$roomobjs", "tall sea mammoth")) then put join tall mammoth
             if (("%detour" == "hara") && matchre("$roomobjs", "warship")) then put join warship
         }
-  if matchre("$roomname", "Aboard the Mammoth") then goto ONJOINED
-  if matchre("$roomname", "Aboard the Dirigible") then goto ONJOINED
-  if matchre("$roomname", "Aboard the Warship") then goto ONJOINED
-  if matchre("$roomname", "Aboard the Balloon") then goto ONJOINED
+  if matchre("$roomname", "Aboard the Mammoth") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Dirigible") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Warship") then goto ONMAMMOTH
+  if matchre("$roomname", "Aboard the Balloon") then goto ONMAMMOTH
   matchwait 3
   goto JOINLOGIC
 
-ONJOINED:
+ONMAMMOTH:
   pause 0.1
-ONJOINED1:
+ONMAMMOTH1:
   action remove Aboard the Dirigible, Gondola|Alongside a Wizened Ranger|Aboard the Balloon, Gondola|Aboard the Mammoth, Platform|The Bardess' Fete, Deck|Aboard the Warship, Gondola
   action remove ^You join the Merelew driver|^A veritable spiderweb of ropes secures|^You join the Gnomish pilot
   action remove ^Thick, barnacle-encrusted ropes secure the platform|Silken rigging suspends the sweeping teak|^An intricate network of silken rope
@@ -4796,7 +4849,7 @@ ONJOINED1:
   matchre OFFJOINED ^The once pristine tower of the Warrior Mages|returning to Fang Cove|returning to Ratha
   matchre OFFJOINED Shore Walk, Rocky Path|Fang Cove, Dock|Smuggler's Wharf|Outside Muspar'i|Northeast Wilds, Grimsage Way
   matchwait 22
-  goto ONJOINED1
+  goto ONMAMMOTH1
 OFFJOINED:
   put look
   wait
@@ -4806,7 +4859,7 @@ OFFJOINED:
   pause 0.2
   put #mapper reset
   return
-### END OF FERRY LOGIC 
+### END OF FERRY LOGIC
 ########################################################################################################
 PASSPORT_CHECK:
   pause 0.2
@@ -4874,7 +4927,7 @@ NOPASSPORT:
   goto ARRIVED
 
 ### COIN LOGIC - GET MONEY FROM THE BANK TO TAKE FERRIES
-### ONLY REACHES THIS SUB IF WE DON'T HAVE ENOUGH MONEY ON HAND 
+### ONLY REACHES THIS SUB IF WE DON'T HAVE ENOUGH MONEY ON HAND
 NOCOIN:
   put #parse NO COINS!
   echo
@@ -5118,7 +5171,7 @@ NOCOIN:
     if ("$zoneid" == "108") then
         {
             echo #####################################################################
-            echo ## ERROR! ABORTING SCRIPT! 
+            echo ## ERROR! ABORTING SCRIPT!
             echo ## YOU ARE ON MRISS WITH NO COINS! FIND A FRIEND FOR HELP!
             echo ## OR GO KILL SOME STUFF AND SELL GEMS AND HIDES FOR FERRY MONEY!
             echo #####################################################################
@@ -5223,7 +5276,11 @@ TO_SEACAVES:
      if ("$zoneid" = "69") then gosub AUTOMOVE north
      if ("$zoneid" = "67") then gosub AUTOMOVE east
      if ("$zoneid" = "127") then gosub AUTOMOVE south
-     if ("$zoneid" = "126") then gosub AUTOMOVE hib
+	if ("$zoneid" == "126") then
+		{
+			gosub AUTOMOVE 15
+			gosub AUTOMOVE 49
+		}
      if ("$zoneid" = "123") then gosub AUTOMOVE hib
      if ("$zoneid" = "112") then gosub AUTOMOVE leth
      if ("$zoneid" = "4") then gosub AUTOMOVE cross
@@ -5249,7 +5306,7 @@ TO_SEACAVES:
      if ("$zoneid" != "150") then goto TO_SEACAVES
      return
 
-## STARTING INFO CHECK - SAVES GUILD, CIRCLE AND COINS ON HAND 
+## STARTING INFO CHECK - SAVES GUILD, CIRCLE AND COINS ON HAND
 INFO_CHECK:
      action put #var guild $1 when Guild\:\s+(.*)$
      action put #var circle $1 when Circle\: (\d+)
@@ -5611,7 +5668,11 @@ MUSPARI_PORTAL:
 ## HIBAR PORTAL ENTRANCE Zone 116 Room 188
 HIB_PORTAL:
      if ("$zoneid" == "127") then gosub AUTOMOVE boar
-     if ("$zoneid" == "126") then gosub AUTOMOVE boar
+     if ("$zoneid" == "126") then
+	{
+		gosub AUTOMOVE 15
+		gosub AUTOMOVE boar
+	}
      gosub MOVE east
      pause 0.5
      pause 0.2
@@ -5789,7 +5850,8 @@ STOW1:
      matchre IMMOBILE ^You don't seem to be able to move to do that
      matchre WEBBED ^You can't do that while entangled in a web
      matchre STUNNED ^You are still stunned
-     matchre STOW2 not designed to carry anything|any more room|no matter how you arrange|^That's too heavy|too thick|too long|too wide|^But that's closed|I can't find your container|^You can't
+     matchre STOW2 not designed to carry anything|any more room|no matter how you arrange|^That's too heavy|too thick|too long|too wide
+	matchre STOW2 ^But that's closed|I can't find your container|^You can't
      matchre RETURN ^Wear what\?|^Stow what\?  Type 'STOW HELP' for details\.
      matchre RETURN ^You put
      matchre RETURN ^You open
@@ -5799,6 +5861,7 @@ STOW1:
      matchre RETURN ^That can't be picked up
      matchre LOCATION.unload ^You should unload the
      matchre LOCATION.unload ^You need to unload the
+	matchre LOCATION.play ^You are a bit too busy performing
      put stow %todo
      matchwait 7
      put #echo >Log Crimson $datetime *** MISSING MATCH IN STOW! ***
@@ -5812,9 +5875,11 @@ STOW2:
      matchre RETURN ^Wear what\?|^Stow what\?
      matchre RETURN ^You put
      matchre RETURN ^But that is already in your inventory\.
-     matchre stow3 any more room|no matter how you arrange|^That's too heavy|too thick|too long|too wide|not designed to carry anything|^But that's closed
+     matchre STOW3 not designed to carry anything|any more room|no matter how you arrange|^That's too heavy|too thick|too long|too wide
+	matchre STOW3 ^But that's closed|I can't find your container|^You can't
      matchre LOCATION.unload ^You should unload the
      matchre LOCATION.unload ^You need to unload the
+	matchre LOCATION.play ^You are a bit too busy performing
      put put %todo in my %MAIN.BAG
      matchwait 7
      put #echo >Log Crimson $datetime *** MISSING MATCH IN STOW2! ***
@@ -5827,9 +5892,11 @@ STOW3:
      matchre RETURN ^Wear what\?|^Stow what\?
      matchre RETURN ^You put
      matchre RETURN ^But that is already in your inventory\.
-     matchre STOW4 any more room|no matter how you arrange|^That's too heavy|too thick|too long|too wide|not designed to carry anything|^But that's closed
+     matchre STOW4 not designed to carry anything|any more room|no matter how you arrange|^That's too heavy|too thick|too long|too wide
+	matchre STOW4 ^But that's closed|I can't find your container|^You can't
      matchre LOCATION.unload ^You should unload the
      matchre LOCATION.unload ^You need to unload the
+	matchre LOCATION.play ^You are a bit too busy performing
      put put %todo in my %BACKUP.BAG
      matchwait 7
      put #echo >Log Crimson $datetime *** MISSING MATCH IN STOW3! ***
@@ -5859,6 +5926,37 @@ REM.WEAR:
      echo *** ERROR IN STOWING - MAKE SURE YOU HAVE ROOM IN CONTAINERS
      echo *** ABORTING SCRIPT!!!
      exit
+UNLOAD:
+     delay 0.0001
+     var LOCATION UNLOAD_1
+     if ($standing = 0) then gosub STAND
+UNLOAD_1:
+     matchre WAIT ^\.\.\.wait|^Sorry,|^You are still stunned\.
+     matchre STUNNED ^You are still stunned
+     matchre WEBBED ^You can't do that while entangled in a web
+     matchre IMMOBILE ^You don't seem to be able to move to do that
+     matchre LOCATION.play ^You are a bit too busy performing
+     matchre RETURN ^But your .* isn't loaded\!
+     matchre RETURN ^You can't unload
+     matchre RETURN ^Your .* falls
+     matchre RETURN ^You must be holding the weapon to do that\.
+     matchre RETURN ^Sheathe what\?|^Please rephrase|^Sheathing|^What were
+     matchre RETURN (You'?r?e?|As|With|Using|A|you) (?:accept|adeptly|add|adjust|allow|already|are|aren't|ask|cut|attach|attempt|.+ to|.+ fan|bash|begin|bend|blow|breathe|briefly|bring|brisk|brush|bundle|cannot|can't|carefully|cautiously|chop|circle|clasp|close|collect|collector's|concentrate|corruption|count|combine|come|dance|decide|deduce|dodge|don't|drum|draw|easily|effortlessly|eyes|gracefully|deftly|desire|detach|drop|drape|exhale|fade|fail|fake|feel(?! fully rested| fully attuned| less | more | yourself| something)|feint|fill|find|filter|fire|focus|form|fumble|gaze|gesture|giggle|gingerly|get|glance|grab|hand|hang|have|icesteel|inhale|insert|kiss|kneel|knock|leap|lean|let|lose|lift|loosen|lob|load|measure|move|must|mutter|mind|not|now|need|offer|open|parry|place|pick|push|poach|pout|pour|put|pull|prepare|press|quietly|quickly|raise|read|reach|ready|realize|recall|remain|release|remove|retreat|reverently|rock|roll|rub|scan|search|secure|sense|set|sheathe|shield|should|shouldn't|shove|silently|sit|skin|slap|slide|sling|slip|slow|slowly|snipe|spin|spread|sprinkle|start|stick|stop|strap|struggle|swap|swiftly|swing|switch|tap|take|the|though|touch|tie|tilt|toss|trace|try|tug|turn|twist|unload|untie|vigorously|wave|wear|wearing|weave|whisper|whistle|will|wink|wring|work|yank|yell|you|zills) .*(?:\.|\!|\?)?
+     if (!matchre("$lefthand", "Empty") && matchre("$lefthand", "(bow|crossbow|arbalest|sling)")) then send unload my $lefthandnoun
+     if !matchre("$righthand", "Empty") then send unload my $righthandnoun
+     matchwait 20
+     put #echo >Log #dc143c  *** MISSING MATCH IN UNLOAD! (travel.cmd) ***
+     put #log $datetime MISSING MATCH IN UNLOAD (travel.cmd)
+     return
+LOCATION.unload:
+	gosub UNLOAD
+	pause 0.2
+	if ("$lefthand" != "Empty") then GOSUB STOW left
+	goto %LOCATION
+LOCATION.play:
+	send stop play
+	pause 0.2
+	goto %LOCATION
 #############################################################################################
 #############################################################################################
 ### ESCAPING MODULES (For Escaping from Areas where Automapper doesn't work/path properly)
@@ -6616,9 +6714,9 @@ PUT:
 #### ENTERING GATE OF SOULS AREA / TEMPLE OF USHNISH MAZE ZONES
 GATE_OF_SOULS:
 USHNISH_GO:
-     if matchre("$roomname", "Beyond the Gate of Souls") then gosub USHNISH_AT_ZONE1
-     if matchre("$roomname", "Temple of Ushnish") then gosub USHNISH_AT_ZONE3
-     if matchre("$roomname", "The Fangs of Ushnish") then gosub USHNISH_AT_ZONE4
+     if matchre("$roomname", "Beyond the Gate of Souls") then gosub USHNISH_GO_ZONE1
+     if matchre("$roomname", "Temple of Ushnish") then gosub USHNISH_GO_ZONE3
+     if matchre("$roomname", "The Fangs of Ushnish") then gosub USHNISH_ESCAPE
      if ("$zoneid" == "1") then gosub AUTOMOVE NTR
      if ("$zoneid" != "7") then return
      pause 0.2

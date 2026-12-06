@@ -1,10 +1,14 @@
 # automapper.cmd
-var autoversion 8.2026-07-09
+var autoversion 8.2026-12-06
 
 # use '.automapper help' from the command line for variables and more
 # debug 5 is for outlander; genie debuglevel 10
 # debuglevel 10
 # debug 5
+
+#2026-12-06
+# Hanryu
+#   fix goto TORCH_CHECK going to the wrong label
 
 #2026-07-09
 # Hanryu
@@ -2205,7 +2209,7 @@ LANTERN_DROP:
     gosub ECHO FLINT/WEAPON ERROR IN LIGHT SOURCE - Righthand: $righthand / Lefthand: $lefthand
     put #echo >Log #FF3E00 * FLINT/WEAPON ERROR IN LIGHT SOURCE - Righthand: $righthand / Lefthand: $lefthand
     gosub STOWING
-    goto GAETHZEN_YES
+    goto TORCH_CHECK
   }
 LANTERN_LIGHT:
   matchre LANTERN_LIGHT %move_RETRY
