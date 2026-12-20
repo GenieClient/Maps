@@ -174,6 +174,8 @@ if ("$charactername") == ("$char10") then var shardcitizen no
 #
 # - Fixed another bug in STOW logic with no WEAR gosub, now uses the PUT gosub
 # - Also fixed bug opening containers if it tries stowing but container is closed
+# - Found a "goto retry", retry does not exist, removed label from retreat2
+# - changed all #log calls to %scriptname.cmd (found two references to ubercombat in those callouts)
 #
 # - Fixed bug in STOW logic and added missing UNLOAD sub
 # -   Found 2 missing close parens while reviewing the PR ~Hanryu
@@ -709,7 +711,7 @@ SKIRR_CHECKED:
 
 RATHA_CHECK3:
 ## IF IN RATHA AND GOING TO RIVERHAVEN/THEREN AREA - TAKE THE KREE'LA
-     if (("$zoneid" == "90") && !matchre("%destination", "(?i)\b(rath?a?|aesr?y?|hara|taisg?a?t?h?)")) then
+     if (("$zoneid" == "90") && (!matchre("%destination", "(?i)\b(rath?a?|aesr?y?|hara|taisg?a?t?h?)"))) then
           {
                if matchre("%destination", "(?i)\b(ross?m?a?n?s?|rive?r?h?a?v?e?n?|have?n?|ther?e?n?b?o?r?o?u?g?h?|lang?e?n?f?i?r?t?h?|musp?a?r?i?|forn?s?t?e?d?|hvar?a?l?|oasi?s?|haize?n?|yeehar?|zaulfun?g?)\b") then
                     {
@@ -5870,7 +5872,7 @@ STOW1:
      matchwait 7
      put #echo >Log Crimson $datetime *** MISSING MATCH IN STOW! ***
      put #echo >Log Crimson $datetime Stow == %todo
-     put #log $datetime MISSING MATCH IN STOW (travel.cmd)
+     put #log $datetime MISSING MATCH IN STOW (%scriptname.cmd)
 STOW2:
      delay 0.0001
      var LOCATION STOW2
@@ -5889,7 +5891,7 @@ STOW2:
      matchwait 7
      put #echo >Log Crimson $datetime *** MISSING MATCH IN STOW2! ***
      put #echo >Log Crimson $datetime Stow == %todo
-     put #log $datetime MISSING MATCH IN STOW2 (travel.cmd)
+     put #log $datetime MISSING MATCH IN STOW2 (%scriptname.cmd)
 STOW3:
      delay 0.0001
      var LOCATION STOW3
@@ -5906,7 +5908,7 @@ STOW3:
      matchwait 7
      put #echo >Log Crimson $datetime *** MISSING MATCH IN STOW3! ***
      put #echo >Log Crimson $datetime Stow == %todo
-     put #log $datetime MISSING MATCH IN STOW3 (travel.cmd)
+     put #log $datetime MISSING MATCH IN STOW3 (%scriptname.cmd)
 STOW4:
      delay 0.0001
      var LOCATION STOW4
@@ -5919,9 +5921,9 @@ STOW4:
      matchre LOCATION.unload ^You need to unload the
      put put %todo in my %THIRD.BAG
      matchwait 7
-     put #echo >Log Crimson $datetime *** MISSING MATCH IN STOW4! (travel.cmd) ***
+     put #echo >Log Crimson $datetime *** MISSING MATCH IN STOW4! (%scriptname.cmd) ***
      put #echo >Log Crimson $datetime Stow == %todo
-     put #log $datetime MISSING MATCH IN STOW4 (travel.cmd)
+     put #log $datetime MISSING MATCH IN STOW4 (%scriptname.cmd)
 OPEN.THING:
      gosub PUT open my %MAIN.BAG
      gosub PUT open my %BACKUP.BAG
@@ -5951,8 +5953,8 @@ UNLOAD_1:
      if (!matchre("$lefthand", "Empty") && matchre("$lefthand", "(bow|crossbow|arbalest|sling)")) then send unload my $lefthandnoun
      if !matchre("$righthand", "Empty") then send unload my $righthandnoun
      matchwait 20
-     put #echo >Log #dc143c  *** MISSING MATCH IN UNLOAD! (travel.cmd) ***
-     put #log $datetime MISSING MATCH IN UNLOAD (travel.cmd)
+     put #echo >Log #dc143c  *** MISSING MATCH IN UNLOAD! (%scriptname.cmd) ***
+     put #log $datetime MISSING MATCH IN UNLOAD (%scriptname.cmd)
      return
 LOCATION.unload:
 	gosub UNLOAD
@@ -8191,8 +8193,8 @@ RETREAT:
      matchre 1RETREAT revealing your hiding place\!
      put retreat
      matchwait 20
-     put #echo >Log Crimson *** MISSING MATCH IN RETREAT! (ubercombat.cmd) ***
-     put #log $datetime MISSING MATCH IN RETREAT (ubercombat.cmd)
+     put #echo >Log Crimson *** MISSING MATCH IN RETREAT! (%scriptname.cmd) ***
+     put #log $datetime MISSING MATCH IN RETREAT (%scriptname.cmd)
 2RETREAT:
      delay 0.00001
      var LOCATION 2RETREAT
@@ -8214,9 +8216,8 @@ RETREAT:
      matchre 2RETREAT revealing your hiding place\!
      put retreat
      matchwait 20
-     goto retry
-     put #echo >Log Crimson *** MISSING MATCH IN RETREAT! (ubercombat.cmd) ***
-     put #log $datetime MISSING MATCH IN RETREAT (ubercombat.cmd)
+     put #echo >Log Crimson *** MISSING MATCH IN RETREAT! (%scriptname.cmd) ***
+     put #log $datetime MISSING MATCH IN RETREAT (%scriptname.cmd)
      return
 RETREAT_RETURN:
      pause 0.001
@@ -8246,8 +8247,8 @@ RETREAT_FLEE_1:
      matchre RETURN ^You are already as far away as you can get\!
      put retreat
      matchwait 20
-     put #echo >Log Crimson *** MISSING MATCH IN RETREAT_FLEE_1! (ubercombat.cmd) ***
-     put #log $datetime MISSING MATCH IN RETREAT_FLEE_1 (ubercombat.cmd)
+     put #echo >Log Crimson *** MISSING MATCH IN RETREAT_FLEE_1! (%scriptname.cmd) ***
+     put #log $datetime MISSING MATCH IN RETREAT_FLEE_1 (%scriptname.cmd)
 FLEE_NOW:
      pause 0.1
      if ($standing == 0) then gosub STAND
